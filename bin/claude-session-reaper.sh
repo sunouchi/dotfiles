@@ -11,6 +11,10 @@
 #         復元できるため、失うのはメモリ上の実行状態のみ。
 #
 # launchd(LaunchAgent)から 6 時間ごとに起動される想定。手動実行も可。
+#
+# 注意: Claude Code の Remote Control を常駐させるマシンには登録しない
+#       (常駐セッションも 28H で殺される)。ami は 2026-10-15 に解除済み。
+#       登録 / 解除は ../launchd/install.sh [--uninstall]。
 #   THRESHOLD_HOURS=0 DRY_RUN=1 ./claude-session-reaper.sh  # 全 claude を列挙(kill しない)
 #
 set -u

@@ -54,6 +54,17 @@ GUI（システム設定）からは設定できない項目を反映する。
 - トラックパッドのポインタ速度を 5 にする（システム設定の最大 3 より速い）。**ログアウト / 再起動後**に有効。
 - Finder で隠しファイルを常に表示する（⌘⇧. のトグルだと誤操作で戻るため、明示的に設定）。
 
+## Claude Code セッションの自動終了（任意・既定では入れない）
+
+`bin/claude-session-reaper.sh` ＋ `launchd/` は、起動から 28 時間を超えた Claude Code CLI セッションを 6 時間ごとに終了させる LaunchAgent。閉じ忘れたセッションがメモリを積み上げるのを防ぐためのもので、`setup.sh` からは呼ばれない（入れるマシンでだけ手動で登録する）。
+
+```bash
+./launchd/install.sh              # 登録
+./launchd/install.sh --uninstall  # 解除（ログは残る）
+```
+
+**Remote Control（外出先から Claude Code を操作する）を常駐させるマシンには入れない**。常駐させたいセッションも 28 時間で殺されてしまう。ami（MacBook Pro）は 2026-10-15 にこの理由で解除した。
+
 ## 主な内容
 
 - zsh — `.zshrc`, `.zshrc.custom`, `.zshrc.alias`, `.zprofile`
@@ -63,5 +74,6 @@ GUI（システム設定）からは設定できない項目を反映する。
 - Homebrew — `Brewfile`（CLI ツール + GUI アプリの cask）
 - VS Code — `setup-vscode.sh`
 - macOS — `setup-macos.sh`（トラックパッド速度 / 隠しファイル表示など defaults 設定）
+- launchd — `launchd/` ＋ `bin/claude-session-reaper.sh`（Claude Code 古セッションの自動終了。任意、上記参照）
 
 言語ランタイム（node / python / ruby 等）は [mise](https://mise.jdx.dev/) で管理。

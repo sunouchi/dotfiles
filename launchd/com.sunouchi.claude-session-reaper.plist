@@ -11,6 +11,7 @@
         <string>/Users/sunouchi/dotfiles/bin/claude-session-reaper.sh</string>
     </array>
 
+    <!-- Remote Control を常駐させるマシンには入れない(ami は 2026-10-15 に解除。install.sh --uninstall) -->
     <!-- 6 時間ごと(21600 秒)に起動。ロード時にも 1 回走る -->
     <key>StartInterval</key>
     <integer>21600</integer>
