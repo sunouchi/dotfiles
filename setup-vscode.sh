@@ -108,7 +108,11 @@ read -r -d '' SETTINGS_JSON <<'SETTINGS_EOF' || true
     "window.openFoldersInNewWindow": "on",
     "window.openFilesInNewWindow": "on",
     "editor.accessibilitySupport": "on",
-    "liveServer.settings.donotShowInfoMsg": true
+    "liveServer.settings.donotShowInfoMsg": true,
+    "githubPullRequests.openPullLinks": false,
+    "workbench.externalUriOpeners": {
+        "https://github.com": "default"
+    }
 }
 SETTINGS_EOF
 # 表示言語（日本語化）。ms-ceintl.vscode-language-pack-ja と組みで効く。
