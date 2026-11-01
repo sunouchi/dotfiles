@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sunouchi.cert-prune</string>
+
+    <!-- __HOME__ と __UV__ は install-cert-prune.sh が $HOME と uv の絶対パスに置換する
+         （ami は /Users/sunouchi、mini は /Users/mini。/usr/bin/python3 は Xcode ライセンス未同意だと動かないため uv 経由） -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>__UV__</string>
+        <string>run</string>
+        <string>--no-project</string>
+        <string>--script</string>
+        <string>__HOME__/dotfiles/bin/prune-expired-certs.py</string>
+    </array>
+
+    <!-- 毎週月曜 09:40。スリープ中に過ぎた分は次の復帰時に 1 回だけ実行される -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>40</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/cert-prune/stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/cert-prune/stderr.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>
