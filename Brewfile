@@ -17,6 +17,9 @@ brew "gh"
 
 # -- Container runtime (CLI) --
 brew "docker"
+brew "colima"              # Docker の仮想マシン（Docker Desktop の代わり。lima は依存で入る）
+brew "docker-compose"      # ~/.docker/config.json の cliPluginsExtraDirs に /opt/homebrew/lib/docker/cli-plugins を書く
+brew "docker-buildx"
 
 # -- Git --
 brew "git"
