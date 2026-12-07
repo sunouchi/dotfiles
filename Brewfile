@@ -5,6 +5,7 @@
 # Language runtimes (node / python / ruby) are managed via mise, not here.
 
 tap "rcmdnk/file"
+tap "stablyai/orca"
 
 # -- Language runtime manager (replaces nvm / rbenv / pyenv) --
 brew "mise"
@@ -86,12 +87,15 @@ cask "gcloud-cli"
 
 # -- GUI apps --
 # Claude Code (CLI) は cask ではなく公式インストーラで入れる。README 参照。
+# Hermes Agent（Nous Research）も公式インストーラで入れる（~/.hermes に入る）:
+#   curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 cask "google-chrome"
 cask "claude"              # Claude Desktop
 cask "bettertouchtool"
 cask "speedtest"           # Speedtest by Ookla
 cask "visual-studio-code"
 cask "tailscale-app"      # Mac mini の freee 再認可リスナーを外から叩くため（tailscale serve）
+cask "stablyai/orca/orca" # Orca（AI コーディングエージェントの IDE、Orca Bots つき）。素の "orca" は別物（Plotly）なので必ずフルネームで
 
 # -- Fonts (ANJ デザイン量産：小島さんの .ai が使う書体。Illustrator での代替描画を防ぐ) --
 # Montserrat は cask だと可変フォントのみで Illustrator の PDF 書き出しが Thin になるため、静的 OTF を手動で入れる（OFL）:
