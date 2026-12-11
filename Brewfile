@@ -81,6 +81,7 @@ brew "pango"
 # -- Brewfile management (so this file itself is maintainable) --
 brew "rcmdnk/file/brew-file"
 brew "caddy"  # akebia 財務ダッシュボードの自宅 LAN 配信サーバー（Mac mini、app/dashboard/lan/）
+brew "bun"    # Claude Code の channels（Telegram などのプラグイン）が PATH の bun を直接呼ぶので、mise ではなくここで入れる（Mac mini、telegram-relay）
 
 # -- GCP --
 cask "gcloud-cli"
