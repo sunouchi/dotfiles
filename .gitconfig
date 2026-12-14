@@ -15,7 +15,8 @@
   grep = auto
   ui = auto
 [push]
-  default = tracking       # defaultのpush先はtrackingしているリポジトリ
+  default = simple         # 同じ名前のブランチにだけ push（tracking だと origin/main から作ったブランチが main に入る）
+  autoSetupRemote = true   # 新しいブランチの最初の push で、同じ名前のブランチを作って追う
 [core]
 	editor = /usr/local/bin/vim # brew packageにあるvim(with lua)を使うための設定
   excludesfile = ~/.gitignore  # globalな.gitignoreの指定
