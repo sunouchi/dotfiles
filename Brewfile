@@ -5,6 +5,7 @@
 # Language runtimes (node / python / ruby) are managed via mise, not here.
 
 tap "rcmdnk/file"
+tap "basecamp/tap"
 tap "stablyai/orca"
 
 # -- Language runtime manager (replaces nvm / rbenv / pyenv) --
@@ -97,6 +98,7 @@ cask "speedtest"           # Speedtest by Ookla
 cask "visual-studio-code"
 cask "tailscale-app"      # Mac mini の freee 再認可リスナーを外から叩くため（tailscale serve）
 cask "stablyai/orca/orca" # Orca（AI コーディングエージェントの IDE、Orca Bots つき）。素の "orca" は別物（Plotly）なので必ずフルネームで
+cask "basecamp/tap/hey"    # HEY の公式のコマンドの道具（mymail への引き継ぎで、Screener の判定を取り出すため）
 
 # -- Fonts (ANJ デザイン量産：小島さんの .ai が使う書体。Illustrator での代替描画を防ぐ) --
 # Montserrat は cask だと可変フォントのみで Illustrator の PDF 書き出しが Thin になるため、静的 OTF を手動で入れる（OFL）:
