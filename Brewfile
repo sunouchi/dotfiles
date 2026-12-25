@@ -51,6 +51,7 @@ brew "libtool"
 # -- Web dev (WordPress etc.) --
 brew "php"
 brew "mysql"
+cask "wordpress-studio"      # WordPress Studio（水を語る会の開発用の写しを Mac の中で動かす）
 
 # -- Crypto / network essentials --
 brew "openssl@3"
