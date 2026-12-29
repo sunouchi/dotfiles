@@ -63,11 +63,11 @@ GUI（システム設定）からは設定できない項目を反映する。
 ./launchd/install.sh --uninstall  # 解除（ログは残る）
 ```
 
-**Remote Control（外出先から Claude Code を操作する）を常駐させるマシンには入れない**。常駐させたいセッションも 28 時間で殺されてしまう。ami（MacBook Pro）は 2026-10-15 にこの理由で解除した。
+**Remote Control（外出先から Claude Code を操作する）を常駐させるマシンには入れない**。常駐させたいセッションも 28 時間で殺されてしまう。macbook（MacBook Pro）は 2026-10-15 にこの理由で解除した。
 
 ## login キーチェーンの期限切れ証明書の週次掃除（ESET を入れているマシン向け・任意）
 
-`bin/prune-expired-certs.py` ＋ `launchd/install-cert-prune.sh` は、login キーチェーンに溜まる期限切れ証明書を毎週月曜 09:40 に削除する LaunchAgent。Mail.app は S/MIME 署名付きメールを受信すると送信者の証明書を自動保存するので、銀行・官公庁からのメールで毎年増える（ami では 2026-11-01 時点で 299 件中 260 件が期限切れだった）。ESET Cyber Security の補助プロセスはキーチェーンの全証明書を数分おきに信頼評価するため、期限切れが数百件溜まると署名検証デーモン trustd が叩かれ続け、ami では WindowServer との循環待ちで強制ログアウトが頻発した。ESET の設定は触らず、評価対象を減らす。
+`bin/prune-expired-certs.py` ＋ `launchd/install-cert-prune.sh` は、login キーチェーンに溜まる期限切れ証明書を毎週月曜 09:40 に削除する LaunchAgent。Mail.app は S/MIME 署名付きメールを受信すると送信者の証明書を自動保存するので、銀行・官公庁からのメールで毎年増える（macbook では 2026-11-01 時点で 299 件中 260 件が期限切れだった）。ESET Cyber Security の補助プロセスはキーチェーンの全証明書を数分おきに信頼評価するため、期限切れが数百件溜まると署名検証デーモン trustd が叩かれ続け、macbook では WindowServer との循環待ちで強制ログアウトが頻発した。ESET の設定は触らず、評価対象を減らす。
 
 - 対象は login キーチェーンだけ。期限切れから 7 日以上経ったもののうち、秘密鍵と対になっていないものを削除する
 - 削除前に `~/Library/Application Support/cert-prune/backup/` へ PEM と一覧 TSV を保存する（復元は `security import <pem> -k ~/Library/Keychains/login.keychain-db`）

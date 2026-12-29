@@ -8,7 +8,7 @@
 #
 # 冪等: 何度実行しても既存を bootout してから再登録する。setup.sh からは呼ばれない
 # （ESET Cyber Security を入れているマシンで手動で実行する。背景は bin/prune-expired-certs.py 冒頭）。
-# plist 内の __HOME__ は実行ユーザーの $HOME に置換するので ami / mini どちらでも使える。
+# plist 内の __HOME__ は実行ユーザーの $HOME に置換するので macbook / mini どちらでも使える。
 #
 set -eu
 
