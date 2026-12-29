@@ -6,7 +6,7 @@
     <string>com.sunouchi.cert-prune</string>
 
     <!-- __HOME__ と __UV__ は install-cert-prune.sh が $HOME と uv の絶対パスに置換する
-         （ami は /Users/sunouchi、mini は /Users/mini。/usr/bin/python3 は Xcode ライセンス未同意だと動かないため uv 経由） -->
+         （macbook は /Users/sunouchi、mini は /Users/mini。/usr/bin/python3 は Xcode ライセンス未同意だと動かないため uv 経由） -->
     <key>ProgramArguments</key>
     <array>
         <string>__UV__</string>
